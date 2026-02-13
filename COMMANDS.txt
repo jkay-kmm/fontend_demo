@@ -1,0 +1,129 @@
+# ========================================
+# LỆNH CÀI ĐẶT DỰ ÁN BOOKSTORE - REACTJS
+# ========================================
+
+# BƯỚC 1: Khởi tạo dự án Vite + React
+npm create vite@latest . -- --template react
+
+# BƯỚC 2: Cài đặt các dependencies cơ bản
+npm install
+
+# BƯỚC 3: Cài đặt các thư viện bổ sung
+npm install react-router-dom zustand axios lucide-react
+
+# BƯỚC 4: Cài đặt Tailwind CSS
+npm install -D tailwindcss postcss autoprefixer
+
+# BƯỚC 5: Khởi tạo cấu hình Tailwind (Đã tạo thủ công)
+# npx tailwindcss init -p
+
+# ========================================
+# CẤU TRÚC THƯ MỤC ĐÃ TẠO
+# ========================================
+
+# src/
+# ├── components/
+# │   ├── common/          (Button, Input, Card, BookCard, Loading)
+# │   └── layout/          (Header, Footer, Layout)
+# ├── pages/               (HomePage, CartPage, LoginPage)
+# ├── context/             (cartStore, authStore - Zustand)
+# ├── services/            (axios, api)
+# ├── utils/               (helpers, constants)
+# └── assets/              (images, icons)
+
+# ========================================
+# FILE CẤU HÌNH ĐÃ TẠO
+# ========================================
+
+# ✅ tailwind.config.js    - Cấu hình Tailwind với color primary
+# ✅ postcss.config.js     - Cấu hình PostCSS
+# ✅ .env                  - Environment variables
+# ✅ .env.example          - Example environment file
+# ✅ .gitignore            - Git ignore file
+
+# ========================================
+# CÁC COMPONENTS ĐÃ TẠO
+# ========================================
+
+# COMMON COMPONENTS:
+# ✅ Button.jsx           - 5 variants (primary, secondary, outline, ghost, danger)
+# ✅ Input.jsx            - Input với label, icon, error
+# ✅ Card.jsx             - Card với Header, Body, Footer
+# ✅ BookCard.jsx         - Card chuyên cho hiển thị sách
+# ✅ Loading.jsx          - Loading spinner
+
+# LAYOUT COMPONENTS:
+# ✅ Header.jsx           - Header với search, cart, user menu
+# ✅ Footer.jsx           - Footer với links và contact info
+# ✅ Layout.jsx           - Layout wrapper
+
+# PAGES:
+# ✅ HomePage.jsx         - Trang chủ với hero, features, sách nổi bật
+# ✅ CartPage.jsx         - Trang giỏ hàng
+# ✅ LoginPage.jsx        - Trang đăng nhập
+
+# ========================================
+# STATE MANAGEMENT (ZUSTAND)
+# ========================================
+
+# ✅ cartStore.js         - Quản lý giỏ hàng (add, remove, update, clear)
+# ✅ authStore.js         - Quản lý authentication (login, logout)
+
+# ========================================
+# API SERVICES
+# ========================================
+
+# ✅ axios.js             - Axios instance với interceptors
+# ✅ api.js               - API endpoints (books, auth, categories, orders)
+
+# ========================================
+# UTILITIES
+# ========================================
+
+# ✅ helpers.js           - Helper functions (formatPrice, formatDate, validation)
+# ✅ constants.js         - App constants (routes, endpoints, status)
+
+# ========================================
+# CHẠY DỰ ÁN
+# ========================================
+
+# Development:
+npm run dev
+
+# Build Production:
+npm run build
+
+# Preview Production:
+npm run preview
+
+# ========================================
+# TECH STACK SUMMARY
+# ========================================
+
+# Framework:          React 19 + Vite
+# Styling:            Tailwind CSS 4
+# Icons:              Lucide React
+# Routing:            React Router DOM v7
+# State Management:   Zustand
+# HTTP Client:        Axios
+# Font:               Inter (Google Fonts)
+
+# ========================================
+# COLOR SCHEME
+# ========================================
+
+# Primary:    #0056e0 (Xanh dương đậm - Trust)
+# Background: #f9fafb (Trắng xám nhạt - Modern Clean)
+# Text:       #111827 (Gray-900)
+
+# ========================================
+# ✅ DỰ ÁN ĐÃ SETUP XONG!
+# ========================================
+
+# Tất cả đã sẵn sàng. Bạn có thể:
+# 1. Chạy npm run dev để xem demo
+# 2. Tích hợp với backend API
+# 3. Phát triển thêm các trang mới
+# 4. Tùy chỉnh design và components
+
+# Happy Coding! 🚀

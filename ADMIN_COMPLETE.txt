@@ -1,0 +1,741 @@
+═══════════════════════════════════════════════════════════════════════
+              ✅ HOÀN THÀNH: ADMIN DASHBOARD SYSTEM
+═══════════════════════════════════════════════════════════════════════
+
+🎉 ĐÃ TẠO HOÀN CHỈNH ADMIN DASHBOARD VỚI LAYOUT RIÊNG!
+
+═══════════════════════════════════════════════════════════════════════
+🏗️ 1. ADMIN LAYOUT RIÊNG
+═══════════════════════════════════════════════════════════════════════
+
+✅ SIDEBAR (Desktop & Mobile):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📌 Design:
+   • Width: 256px (w-64)
+   • Background: gray-900 (dark)
+   • Text: white
+   • Height: full screen
+   • Flex column layout
+
+📌 Logo Section (Top):
+   • Height: 64px (h-16)
+   • Background: gray-800
+   • Border-bottom: gray-700
+   • Icon: BookOpen (primary-400)
+   • Text: "BookStore Admin" (xl, bold)
+   • Center aligned
+
+📌 Menu Items (4 items):
+   
+   1. Dashboard (LayoutDashboard icon)
+      Path: /admin
+   
+   2. Quản lý Sách (BookOpen icon)
+      Path: /admin/books
+   
+   3. Đơn hàng (ShoppingBag icon)
+      Path: /admin/orders
+   
+   4. Khách hàng (Users icon)
+      Path: /admin/customers
+
+   Style:
+   • Padding: px-4 py-3
+   • Rounded-lg
+   • Icon size: 20px
+   • Font-medium
+   
+   Active state:
+   • bg-primary-600, text-white
+   
+   Inactive:
+   • text-gray-300
+   • Hover: bg-gray-800, text-white
+   
+   Smooth transitions
+
+📌 User Section (Bottom):
+   • Border-top: gray-700
+   • Avatar circle (primary-600)
+   • User name (font-medium)
+   • Email (text-xs, gray-400)
+   • Logout button:
+     - Icon: LogOut
+     - Hover: bg-gray-800
+     - Full width
+
+📌 Mobile Sidebar:
+   • Fixed overlay
+   • Slide from left
+   • Black backdrop (opacity-50)
+   • Close button (X icon)
+   • Same menu items
+   • Z-index: 50
+
+✅ TOP BAR (Header):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📌 Layout:
+   • Height: 64px
+   • Background: white
+   • Border-bottom: gray-200
+   • Flex justify-between
+   • Padding: px-6
+
+📌 Left Side:
+   • Mobile menu button (lg:hidden)
+   • Page title (hidden on mobile)
+   • Dynamic: Shows current page name
+
+📌 Right Side:
+   • Bell icon (notifications)
+     - Red dot badge
+     - Hover: bg-gray-100
+   • Settings icon
+     - Hover: bg-gray-100
+
+✅ MAIN CONTENT:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📌 Layout:
+   • Flex-1 (take remaining space)
+   • Overflow-y: auto
+   • Padding: 24px
+   • Background: gray-100
+   • Outlet for nested routes
+
+═══════════════════════════════════════════════════════════════════════
+📊 2. DASHBOARD HOME (/admin)
+═══════════════════════════════════════════════════════════════════════
+
+✅ 4 CARDS THỐNG KÊ:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Grid: 1 col mobile → 4 cols desktop
+
+📈 Card 1: DOANH THU THÁNG NÀY
+   • Value: ₫125,450,000
+   • Change: +12.5% (green)
+   • Icon: DollarSign (bg-green-500)
+   • Font: text-3xl bold
+
+📦 Card 2: ĐƠN HÀNG MỚI
+   • Value: 234
+   • Change: +8.2%
+   • Icon: ShoppingBag (bg-blue-500)
+
+👥 Card 3: USER MỚI
+   • Value: 156
+   • Change: +15.3%
+   • Icon: Users (bg-purple-500)
+
+📚 Card 4: TỔNG SẢN PHẨM
+   • Value: 1,248
+   • Change: +3
+   • Icon: TrendingUp (bg-orange-500)
+
+Design:
+   • White background
+   • Shadow-sm
+   • Padding-lg
+   • Icon trong circle colorful
+   • Value lớn (text-3xl)
+   • Change percentage có màu
+
+✅ BIỂU ĐỒ DOANH THU (RECHARTS):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 Line Chart - Doanh thu 7 tháng:
+   
+   Library: Recharts
+   Type: LineChart
+   
+   Components:
+   • CartesianGrid (strokeDasharray)
+   • XAxis (dataKey: month)
+   • YAxis
+   • Tooltip (format millions)
+   • Legend
+   • Line:
+     - Type: monotone
+     - Stroke: #0056e0 (primary)
+     - StrokeWidth: 2
+     - Name: "Doanh thu (VNĐ)"
+   
+   Data:
+   • 7 months (T1-T7)
+   • Revenue values
+   • Responsive container (height: 300px)
+
+📊 Bar Chart - Số lượng đơn hàng:
+   
+   Type: BarChart
+   
+   Components:
+   • Same structure as Line Chart
+   • Bar:
+     - Fill: #10b981 (green)
+     - Name: "Đơn hàng"
+   
+   Data:
+   • Same 7 months
+   • Order counts
+
+Layout:
+   • Grid 2 columns (1 col mobile)
+   • Each chart in Card
+   • Height: 300px
+   • Responsive
+
+✅ 2 BẢNG THỐNG KÊ:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 Table 1: SẢN PHẨM BÁN CHẠY (Top 5)
+
+   Columns:
+   • Sản phẩm (name)
+   • Đã bán (sales count)
+   • Doanh thu (revenue)
+   
+   Data:
+   • Top 5 products
+   • Sort by sales
+   • Total revenue per product
+   
+   Style:
+   • Gray-50 header
+   • Hover: bg-gray-50
+   • Text-right for numbers
+   • Font-semibold for revenue
+
+📦 Table 2: ĐƠN HÀNG GẦN ĐÂY (5 recent)
+
+   Columns:
+   • Mã đơn (ID - primary-600)
+   • Khách hàng (name + phone)
+   • Tổng tiền (font-semibold)
+   • Trạng thái (badge)
+   
+   Status Badges:
+   • Pending: Yellow
+   • Processing: Blue
+   • Delivered: Green
+   • Cancelled: Red
+   
+   Same hover effects
+
+Layout:
+   • Grid 2 columns (1 col mobile)
+
+═══════════════════════════════════════════════════════════════════════
+📚 3. QUẢN LÝ SÁCH (/admin/books)
+═══════════════════════════════════════════════════════════════════════
+
+✅ PAGE HEADER:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📌 Left: Title + Count
+📌 Right: "Thêm sách mới" button
+   • Icon: Plus
+   • Primary color
+   • Opens modal
+
+✅ SEARCH BAR:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📌 Icon: Search (left)
+📌 Placeholder: "Tìm kiếm theo tên sách hoặc tác giả..."
+📌 Real-time filtering
+📌 Focus ring: primary-500
+
+✅ BẢNG DANH SÁCH SÁCH:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 Table Columns (8 columns):
+
+   1. ID (#number)
+   2. Tên sách (font-medium)
+   3. Tác giả (gray-600)
+   4. Danh mục (gray-600)
+   5. Giá (text-right, font-semibold)
+   6. Tồn kho (text-right, red if 0)
+   7. Trạng thái:
+      • Badge: "Đang bán" (green) | "Hết hàng" (gray)
+   8. Thao tác:
+      • Nút Sửa (Edit icon, blue-600)
+      • Nút Xóa (Trash2 icon, red-600)
+
+Features:
+   • Hover: bg-gray-50
+   • Smooth transitions
+   • Icon buttons với hover effects
+   • Empty state message
+
+✅ MODAL THÊM/SỬA SÁCH:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📌 Trigger:
+   • Click "Thêm sách mới" → Empty form
+   • Click "Sửa" button → Pre-filled form
+
+📌 Modal Design:
+   • Fixed overlay (bg-black/50)
+   • White card centered
+   • Max-width: 2xl
+   • Max-height: 90vh
+   • Overflow: auto
+   • Z-index: 50
+
+📌 Modal Header:
+   • Title: "Thêm sách mới" | "Sửa thông tin sách"
+   • Close button (X)
+   • Border-bottom
+   • bg-gray-50
+
+📌 Form Fields (6 fields):
+
+   Grid 2 columns:
+   1. Tên sách (required)
+   2. Tác giả (required)
+   3. Danh mục (required)
+   4. Giá (number, required)
+   5. Số lượng tồn kho (number, required)
+   
+   Full width:
+   6. Mô tả (textarea, 4 rows, optional)
+
+   All using Input component
+   Border-focus: ring-2 primary-500
+
+📌 Modal Footer:
+   • Border-top
+   • bg-gray-50
+   • Flex justify-end
+   • 2 buttons:
+     - "Hủy" (outline)
+     - "Thêm mới" | "Cập nhật" (primary)
+
+📌 Logic:
+   • Add: Create new book with Date.now() ID
+   • Edit: Update existing book by ID
+   • State: formData object
+   • Submit: Add/update books array
+   • Close: Reset form & modal
+   • Alert success messages
+   • Confirm before delete
+
+═══════════════════════════════════════════════════════════════════════
+📦 4. QUẢN LÝ ĐƠN HÀNG (/admin/orders)
+═══════════════════════════════════════════════════════════════════════
+
+✅ PAGE HEADER:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📌 Title: "Quản lý Đơn hàng"
+📌 Count: "Tổng cộng X đơn hàng"
+
+✅ FILTERS SECTION:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📌 Search Bar:
+   • Icon: Search
+   • Placeholder: "Tìm kiếm theo mã đơn hoặc tên khách hàng..."
+   • Real-time filtering
+
+📌 Status Filter:
+   • Icon: Filter
+   • Select dropdown:
+     - Tất cả trạng thái
+     - Chờ xử lý
+     - Đang xử lý
+     - Đang giao
+     - Đã giao
+     - Đã hủy
+   
+   Flex layout responsive
+
+✅ BẢNG DANH SÁCH ĐƠN HÀNG:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 Table Columns (7 columns):
+
+   1. Mã đơn:
+      • Format: #ORD-XXX
+      • Color: primary-600
+      • Font-medium
+
+   2. Khách hàng:
+      • Name (font-medium)
+      • Phone (gray-600)
+      • 2 lines
+
+   3. Ngày đặt:
+      • Format: dd/mm/yyyy
+      • toLocaleDateString('vi-VN')
+
+   4. Tổng tiền:
+      • Text-right
+      • Font-semibold
+      • Format VND
+
+   5. Thanh toán:
+      • Badge: "COD" (orange) | "Chuyển khoản" (blue)
+      • Text-xs, font-semibold
+      • Rounded-full
+
+   6. Trạng thái (BADGES MÀU SẮC):
+      
+      🟡 Pending (Chờ xử lý):
+         • bg-yellow-100
+         • text-yellow-800
+      
+      🔵 Processing (Đang xử lý):
+         • bg-blue-100
+         • text-blue-800
+      
+      🟣 Shipping (Đang giao):
+         • bg-purple-100
+         • text-purple-800
+      
+      🟢 Delivered (Đã giao):
+         • bg-green-100
+         • text-green-800
+      
+      🔴 Cancelled (Đã hủy):
+         • bg-red-100
+         • text-red-800
+      
+      Style:
+      • px-3 py-1
+      • text-xs font-semibold
+      • rounded-full
+
+   7. Thao tác:
+      • Button "Chi tiết" (blue-600)
+      • Icon: Eye
+      • Hover: bg-blue-50
+      • Opens detail modal
+
+✅ CHI TIẾT ĐƠN HÀNG MODAL:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📌 Modal Design:
+   • Fixed overlay
+   • Max-width: 3xl
+   • Max-height: 90vh
+   • Scrollable
+   • Shadow-xl
+
+📌 Header:
+   • bg-gray-50
+   • Title: "Chi tiết đơn hàng"
+   • Subtitle: Mã đơn
+   • Close button
+
+📌 Content Sections:
+
+   🧑 1. THÔNG TIN KHÁCH HÀNG (Card):
+   • Icon: Package (primary-500)
+   • Background: gray-50
+   • Fields:
+     - Họ tên
+     - SĐT (với icon Phone)
+     - Email (với icon Mail)
+
+   📍 2. ĐỊA CHỈ GIAO HÀNG (Card):
+   • Icon: MapPin (primary-500)
+   • Background: gray-50
+   • Full address
+   • Tracking number (if exists)
+
+   📦 3. SẢN PHẨM ĐÃ ĐẶT (Table):
+   • Border rounded-lg
+   • Columns:
+     - Sản phẩm (name)
+     - Số lượng (xN)
+     - Đơn giá
+     - Thành tiền
+   • Header: bg-gray-50
+   • Calculate totals
+
+   💰 4. TỔNG KẾT ĐƠN HÀNG:
+   • Tạm tính
+   • Phí vận chuyển (green "Miễn phí" if 0)
+   • TỔNG CỘNG (text-lg, primary-500)
+   • Border-top separator
+
+   🏷️ 5. TRẠNG THÁI & ACTIONS:
+   • Current status badge
+   • Action buttons:
+     - "Cập nhật trạng thái" (outline)
+     - "Hủy đơn" (danger)
+   • Hidden if delivered/cancelled
+
+   ❌ 6. CANCEL REASON (if cancelled):
+   • Red-50 background
+   • Red border
+   • Show reason text
+
+   📅 7. DATES INFO:
+   • Grid 2 columns
+   • Ngày đặt hàng
+   • Ngày giao hàng (if delivered)
+
+📌 Modal Footer:
+   • Border-top
+   • bg-gray-50
+   • Buttons:
+     - "Đóng" (outline)
+     - "In đơn hàng" (primary)
+
+═══════════════════════════════════════════════════════════════════════
+👥 5. QUẢN LÝ KHÁCH HÀNG (/admin/customers)
+═══════════════════════════════════════════════════════════════════════
+
+✅ STATS CARDS (3 cards):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Card 1: Tổng khách hàng
+📊 Card 2: Khách hàng active (green)
+📊 Card 3: Tổng doanh thu (primary)
+
+Grid: 3 cols
+Background: gray-50
+Font: text-3xl bold
+
+✅ SEARCH:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📌 Placeholder: "Tìm kiếm theo tên, email hoặc số điện thoại..."
+📌 Filter by: name, email, phone
+
+✅ CUSTOMERS TABLE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 Columns (7 columns):
+
+   1. ID (#number)
+   
+   2. Khách hàng:
+      • Avatar circle (first letter)
+      • Name (font-medium)
+      • Email (text-xs, gray-500)
+   
+   3. Liên hệ (phone)
+   
+   4. Đơn hàng (total orders count)
+   
+   5. Tổng chi tiêu (font-semibold, right align)
+   
+   6. Ngày tham gia (date format)
+   
+   7. Trạng thái:
+      • Active (green badge)
+      • Inactive (gray badge)
+
+Features:
+   • Avatar with initial letter
+   • Color-coded status
+   • Hover effects
+   • Empty state
+
+═══════════════════════════════════════════════════════════════════════
+📦 DEPENDENCIES ADDED
+═══════════════════════════════════════════════════════════════════════
+
+✅ NEW:
+   • recharts: ^2.x (Charts library)
+
+Installation:
+   npm install recharts
+
+═══════════════════════════════════════════════════════════════════════
+📂 FILES CREATED
+═══════════════════════════════════════════════════════════════════════
+
+✅ NEW FILES:
+
+   Layouts:
+   • src/components/layout/AdminLayout.jsx     (300 lines)
+
+   Admin Pages:
+   • src/pages/admin/AdminDashboard.jsx        (420 lines)
+   • src/pages/admin/AdminBooks.jsx            (380 lines)
+   • src/pages/admin/AdminOrders.jsx           (550 lines)
+   • src/pages/admin/AdminCustomers.jsx        (280 lines)
+
+✅ UPDATED:
+   • src/App.jsx                               (Nested admin routes)
+
+═══════════════════════════════════════════════════════════════════════
+🔗 ROUTES STRUCTURE
+═══════════════════════════════════════════════════════════════════════
+
+✅ Admin Routes (Nested):
+
+   /admin                 → AdminDashboard
+   /admin/books           → AdminBooks
+   /admin/orders          → AdminOrders
+   /admin/customers       → AdminCustomers
+
+Layout hierarchy:
+   AdminLayout (Sidebar + TopBar)
+   └── Outlet (Page content)
+
+Public routes still use main Layout
+Admin routes use AdminLayout
+
+═══════════════════════════════════════════════════════════════════════
+🎯 FEATURES COMPLETED
+═══════════════════════════════════════════════════════════════════════
+
+✅ ADMIN LAYOUT:
+   ✓ Sidebar với logo và menu
+   ✓ 4 menu items với icons
+   ✓ Active state highlighting
+   ✓ User section với avatar
+   ✓ Logout button
+   ✓ Mobile responsive sidebar
+   ✓ Top bar với notifications
+   ✓ Settings button
+   ✓ Dynamic page title
+
+✅ DASHBOARD:
+   ✓ 4 statistics cards
+   ✓ Line chart (revenue)
+   ✓ Bar chart (orders)
+   ✓ Top products table
+   ✓ Recent orders table
+   ✓ Status badges
+   ✓ Responsive grid
+
+✅ BOOKS MANAGEMENT:
+   ✓ Books table (8 columns)
+   ✓ Search functionality
+   ✓ Add new book button
+   ✓ Edit book button
+   ✓ Delete book button
+   ✓ Modal form (6 fields)
+   ✓ Add/Edit logic
+   ✓ Form validation
+   ✓ Stock status
+   ✓ Active/Inactive badges
+
+✅ ORDERS MANAGEMENT:
+   ✓ Orders table (7 columns)
+   ✓ Search by order ID/customer
+   ✓ Status filter dropdown
+   ✓ Color-coded status badges (5 states)
+   ✓ View detail button
+   ✓ Detail modal (full info)
+   ✓ Customer info card
+   ✓ Shipping address card
+   ✓ Items table
+   ✓ Order summary
+   ✓ Payment method badge
+   ✓ Status actions
+   ✓ Cancel reason display
+   ✓ Print order button
+
+✅ CUSTOMERS MANAGEMENT:
+   ✓ 3 stats cards
+   ✓ Customers table (7 columns)
+   ✓ Search functionality
+   ✓ Avatar with initial
+   ✓ Total orders per customer
+   ✓ Total spent calculation
+   ✓ Join date
+   ✓ Active/Inactive status
+   ✓ Empty state
+
+═══════════════════════════════════════════════════════════════════════
+🚀 HOW TO TEST
+═══════════════════════════════════════════════════════════════════════
+
+1. Start dev server:
+   npm run dev
+
+2. Access admin pages:
+   • http://localhost:5173/admin
+   • http://localhost:5173/admin/books
+   • http://localhost:5173/admin/orders
+   • http://localhost:5173/admin/customers
+
+3. Test Dashboard:
+   • View 4 stats cards
+   • See charts (line & bar)
+   • Check tables
+   • View status badges
+
+4. Test Books Management:
+   • Click "Thêm sách mới"
+   • Fill form
+   • Submit
+   • See new book in table
+   • Click Edit button
+   • Modify data
+   • Save
+   • Click Delete
+   • Confirm
+   • Search books
+
+5. Test Orders Management:
+   • View orders table
+   • Filter by status
+   • Search orders
+   • Click "Chi tiết"
+   • See full order info
+   • View all badges colors
+   • Check responsive
+
+6. Test Customers:
+   • View customers table
+   • Check stats
+   • Search customers
+   • View data
+
+7. Test Sidebar:
+   • Navigate between pages
+   • Check active states
+   • Test mobile menu
+   • Logout button
+
+═══════════════════════════════════════════════════════════════════════
+✨ NEXT STEPS - SUGGESTED
+═══════════════════════════════════════════════════════════════════════
+
+☐ Order status update functionality
+☐ Real-time notifications
+☐ Export data (CSV, Excel)
+☐ Date range filters
+☐ Advanced analytics
+☐ User permissions/roles
+☐ Activity logs
+☐ Bulk actions
+☐ Image upload for books
+☐ Category management
+☐ Discount/Coupon management
+☐ Dashboard widgets customization
+☐ More chart types
+☐ Email templates
+☐ Invoice generation
+
+═══════════════════════════════════════════════════════════════════════
+              ✅ ADMIN DASHBOARD COMPLETE! 🎉
+═══════════════════════════════════════════════════════════════════════
+
+Professional Admin Panel với:
+• Layout riêng (Sidebar + TopBar)
+• Dashboard với charts
+• Books management với modal
+• Orders management với detail modal
+• Customers management
+• Responsive design
+• Beautiful UI/UX
+
+    npm run dev
+
+Access: http://localhost:5173/admin
+
+═══════════════════════════════════════════════════════════════════════

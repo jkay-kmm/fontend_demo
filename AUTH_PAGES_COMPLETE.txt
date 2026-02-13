@@ -1,0 +1,598 @@
+═══════════════════════════════════════════════════════════════════════
+           ✅ HOÀN THÀNH: LOGIN & REGISTER PAGES
+═══════════════════════════════════════════════════════════════════════
+
+🎉 ĐÃ TẠO 2 TRANG AUTHENTICATION ĐẸP MẮT & CHUYÊN NGHIỆP!
+
+═══════════════════════════════════════════════════════════════════════
+🔐 1. TRANG LOGIN (/login)
+═══════════════════════════════════════════════════════════════════════
+
+✅ GIAO DIỆN CHIA ĐÔI MÀN HÌNH:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📸 BÊN TRÁI (50%) - ẢNH MINH HỌA:
+
+   Background:
+   • Gradient: from-primary-600 to-primary-800
+   • Pattern overlay (opacity 10%):
+     - 2 circles trắng ở góc (abstract design)
+   
+   Content:
+   • Ảnh sách đẹp từ Unsplash
+     - Rounded-2xl
+     - Shadow-2xl
+     - Size: 600x400px
+   
+   • Quote (Trích dẫn hay):
+     "Một cuốn sách là một giấc mơ mà bạn cầm trong tay."
+     — Neil Gaiman
+     - Font-serif, italic
+     - Text-2xl
+     - Leading-relaxed
+   
+   • Features (3 checkmarks):
+     ✓ Hàng ngàn đầu sách chất lượng
+     ✓ Giao hàng nhanh toàn quốc
+     ✓ Ưu đãi đặc biệt cho thành viên
+     - CheckCircle icons
+     - Space-x-3
+     - White text
+
+📱 BÊN PHẢI (50%) - FORM LOGIN:
+
+   Layout:
+   • Centered vertically & horizontally
+   • Max-width: md (448px)
+   • Background: gray-50
+   • Padding: 8 (2rem)
+
+   Header:
+   • H1: "Đăng nhập" (text-4xl, bold)
+   • Subtitle: "Chào mừng bạn quay trở lại BookStore!"
+   • Text-center, mb-8
+
+✅ ĐĂNG NHẬP BẰNG GOOGLE/FACEBOOK (UI):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔘 Button Google:
+   • Full width
+   • Border-2 gray-300
+   • Google logo (SVG)
+   • Text: "Đăng nhập bằng Google"
+   • Hover: bg-gray-50
+   • Font-medium
+   • Alert: "Tính năng đang phát triển"
+
+🔘 Button Facebook:
+   • Full width
+   • bg-blue-600 (Facebook color)
+   • Facebook logo (SVG path)
+   • Text: "Đăng nhập bằng Facebook"
+   • Hover: bg-blue-700
+   • Text white
+   • Alert: "Tính năng đang phát triển"
+
+📏 Divider:
+   • Border-t with text overlay
+   • "Hoặc đăng nhập bằng email"
+   • Gray-500 text
+   • Background: gray-50
+
+✅ FORM LOGIN:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📧 Email Input:
+
+   Structure:
+   • Label: "Email *" (with red asterisk)
+   • Icon: Mail (left-3, gray-400)
+   • Input field:
+     - pl-10 pr-10 py-3
+     - Border-2
+     - Rounded-lg
+     - Focus: ring-2 ring-primary-500
+   
+   Validation Icons (right-3):
+   • CheckCircle (green) when valid
+   • AlertCircle (red) when error
+   
+   Border Colors:
+   • Gray-300: Untouched
+   • Red-500: Error
+   • Green-500: Valid
+   
+   Error Message (below):
+   • Text-sm, text-red-500
+   • AlertCircle icon (14px)
+   • "Email là bắt buộc"
+   • "Email không hợp lệ"
+   
+   Success Message:
+   • Text-sm, text-green-500
+   • CheckCircle icon
+   • "Email hợp lệ"
+
+🔒 Password Input:
+
+   Structure:
+   • Label: "Mật khẩu *"
+   • Icon: Lock (left-3)
+   • Input type: password/text (toggle)
+   • Eye/EyeOff button (right-3)
+     - Toggle show/hide password
+     - Hover: text-gray-600
+   
+   Validation:
+   • Min 6 characters
+   • Error messages
+   • Success state
+   
+   Same border colors & icons as email
+
+📌 Remember & Forgot:
+   • Flex justify-between
+   • Left: Checkbox "Ghi nhớ đăng nhập"
+     - w-4 h-4
+     - text-primary-500
+   • Right: "Quên mật khẩu?" link
+     - text-primary-500
+     - hover:text-primary-600
+     - font-medium
+
+✅ VALIDATION ĐẸP MẮT:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 Real-time Validation:
+
+   Trigger: onBlur (khi rời khỏi field)
+   
+   Email Rules:
+   • Required
+   • Regex: /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+   
+   Password Rules:
+   • Required
+   • Min length: 6
+   
+   States:
+   • touched: Track which fields đã interact
+   • errors: Store error messages
+   • Real-time: Clear errors khi user type
+
+🎨 Visual Feedback:
+
+   Border Colors:
+   • 🔵 Gray (untouched)
+   • 🔴 Red (error)
+   • 🟢 Green (valid)
+   
+   Icons:
+   • ✓ CheckCircle (green) - Valid
+   • ⚠ AlertCircle (red) - Error
+   
+   Messages:
+   • Red text + icon (error)
+   • Green text + icon (success)
+   • Smooth transitions
+
+🚨 Submit Error:
+   • Full width card
+   • bg-red-50
+   • border-2 border-red-200
+   • text-red-700
+   • AlertCircle icon
+   • "Email hoặc mật khẩu không đúng..."
+
+✅ SUBMIT BUTTON:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 Normal State:
+   • Full width
+   • Size: lg (py-3)
+   • bg-primary-500
+   • Text: "Đăng nhập"
+   • Hover: bg-primary-600
+
+⏳ Loading State:
+   • Disabled
+   • Spinner animation (SVG)
+   • Text: "Đang đăng nhập..."
+   • Flex center items
+
+✅ XỬ LÝ LOGIC:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📝 Submit Handler:
+   1. e.preventDefault()
+   2. Mark all fields as touched
+   3. Validate email & password
+   4. If errors: return early
+   5. Set loading = true
+   6. Mock API call (1.5s delay)
+   7. Create mock token
+   8. Save to localStorage:
+      - localStorage.setItem('token', mockToken)
+   9. Update auth store (Zustand)
+   10. Navigate to home ("/")
+   11. Catch errors
+   12. Finally: setLoading = false
+
+💾 LocalStorage:
+   • Key: 'token'
+   • Value: JWT mock token
+   • Persist on browser
+
+🔄 Redirect:
+   • useNavigate() hook
+   • navigate('/') after success
+   • Automatic after login
+
+✅ BOTTOM SECTION:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📌 Register Link:
+   • "Chưa có tài khoản? Đăng ký ngay"
+   • Link to /register
+   • text-primary-500 font-semibold
+
+📜 Terms:
+   • Text-xs, gray-500
+   • Links to /terms and /privacy
+   • Hover: underline
+
+═══════════════════════════════════════════════════════════════════════
+📝 2. TRANG REGISTER (/register)
+═══════════════════════════════════════════════════════════════════════
+
+✅ GIAO DIỆN CHIA ĐÔI (Tương tự Login):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📸 BÊN TRÁI - ẢNH MINH HỌA:
+
+   Background:
+   • Gradient: from-green-600 to-green-800 (khác Login)
+   • Same pattern overlay
+   
+   Content:
+   • Ảnh stack of books (khác Login)
+   • Quote khác:
+     "Càng đọc nhiều, càng biết nhiều..."
+     — Dr. Seuss
+   
+   • Benefits (3 checkmarks):
+     ✓ Tích điểm với mỗi đơn hàng
+     ✓ Ưu đãi sinh nhật đặc biệt
+     ✓ Thông báo sách mới sớm nhất
+
+📱 BÊN PHẢI - FORM REGISTER:
+
+   Header:
+   • H1: "Đăng ký"
+   • Subtitle: "Tạo tài khoản để bắt đầu mua sắm!"
+
+   Social Buttons:
+   • Same as Login (Google & Facebook)
+
+   Divider:
+   • "Hoặc đăng ký bằng email"
+
+✅ FORM REGISTER (5 Fields):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1️⃣ HỌ VÀ TÊN:
+
+   Icon: User
+   Placeholder: "Nguyễn Văn A"
+   
+   Validation:
+   • Required
+   • Min length: 3
+   • Error: "Họ tên là bắt buộc"
+   • Error: "Họ tên phải có ít nhất 3 ký tự"
+
+2️⃣ EMAIL:
+
+   Icon: Mail
+   Placeholder: "example@email.com"
+   
+   Validation:
+   • Required
+   • Email format regex
+   • Same as Login
+
+3️⃣ SỐ ĐIỆN THOẠI:
+
+   Icon: Phone
+   Placeholder: "0912345678"
+   Type: tel
+   
+   Validation:
+   • Required
+   • Regex: /^[0-9]{10,11}$/
+   • Error: "Số điện thoại không hợp lệ"
+
+4️⃣ MẬT KHẨU:
+
+   Icon: Lock
+   Eye/EyeOff toggle
+   
+   Validation (Enhanced):
+   • Required
+   • Min 6 characters
+   • Must have 1 uppercase letter
+   • Must have 1 number
+   
+   Errors:
+   • "Mật khẩu phải có ít nhất 6 ký tự"
+   • "Mật khẩu phải có ít nhất 1 chữ hoa"
+   • "Mật khẩu phải có ít nhất 1 số"
+
+💪 PASSWORD STRENGTH INDICATOR:
+
+   Display:
+   • Label: "Độ mạnh mật khẩu:"
+   • Text: "Yếu" | "Trung bình" | "Mạnh"
+   • Progress bar:
+     - Background: gray-200
+     - Progress: red/yellow/green
+     - Width: 33% | 66% | 100%
+   
+   Calculation:
+   • Score based on:
+     - Length >= 6: +1
+     - Length >= 8: +1
+     - Has uppercase: +1
+     - Has number: +1
+     - Has special char: +1
+   
+   • Weak (0-2): red-500, 33%
+   • Medium (3): yellow-500, 66%
+   • Strong (4-5): green-500, 100%
+
+5️⃣ XÁC NHẬN MẬT KHẨU:
+
+   Icon: Lock
+   Eye/EyeOff toggle (separate state)
+   
+   Validation:
+   • Required
+   • Must match password
+   • Error: "Mật khẩu không khớp"
+   
+   Success:
+   • Green checkmark
+   • "Mật khẩu khớp"
+
+✅ TERMS AGREEMENT:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+☑️ Checkbox:
+   • w-4 h-4
+   • text-primary-500
+   • mt-1 (align top)
+   
+   Label:
+   • "Tôi đồng ý với Điều khoản dịch vụ và Chính sách bảo mật"
+   • Links: text-primary-500 hover:underline
+   
+   Validation:
+   • Required before submit
+   • Error: "Bạn phải đồng ý với điều khoản dịch vụ"
+
+✅ VALIDATION ĐỒNG BỘ:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔄 Real-time Features:
+
+   1. onBlur validation
+   2. onChange validation (after touched)
+   3. Instant error clearing
+   4. Password strength updates
+   5. Confirm password re-validation when password changes
+   
+   States:
+   • formData: Object với 5 fields
+   • errors: Object với error messages
+   • touched: Object tracking interaction
+   • loading: Boolean for submit state
+   • agreedToTerms: Boolean checkbox
+   • showPassword: Boolean toggle
+   • showConfirmPassword: Boolean toggle
+
+✅ SUBMIT LOGIC:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📝 Submit Handler:
+   1. e.preventDefault()
+   2. Mark all fields touched
+   3. Validate all 5 fields
+   4. Check terms agreement
+   5. If errors: return & show
+   6. Set loading = true
+   7. Mock API call (2s delay)
+   8. Create mock token
+   9. Save to localStorage
+   10. Auto login (update auth store)
+   11. Navigate to home
+   12. Success message
+   13. Catch: show error
+   14. Finally: setLoading = false
+
+💾 After Register:
+   • Token saved to localStorage
+   • User logged in automatically
+   • Zustand store updated
+   • Redirect to homepage
+   • Welcome!
+
+✅ SUBMIT BUTTON:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Normal: "Đăng ký"
+Loading: "Đang tạo tài khoản..." (with spinner)
+
+✅ BOTTOM SECTION:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Login Link:
+• "Đã có tài khoản? Đăng nhập ngay"
+• Link to /login
+
+═══════════════════════════════════════════════════════════════════════
+🎨 DESIGN FEATURES
+═══════════════════════════════════════════════════════════════════════
+
+✅ Split Screen Layout:
+   • 50/50 desktop
+   • Hidden left on mobile
+   • Responsive
+   • Beautiful gradients
+
+✅ Visual Validation:
+   • 3 states: untouched, error, valid
+   • Color-coded borders
+   • Icons (CheckCircle, AlertCircle)
+   • Smooth transitions
+   • Clear messages
+
+✅ Professional UX:
+   • Real-time feedback
+   • Loading states
+   • Password toggle
+   • Password strength meter
+   • Terms checkbox
+   • Social login UI
+   • Error handling
+
+✅ Accessibility:
+   • Proper labels
+   • Required marks (*)
+   • ARIA attributes
+   • Keyboard navigation
+   • Focus states
+
+✅ Responsive:
+   • Mobile: Full screen form
+   • Tablet: Stack layout
+   • Desktop: Split screen
+   • Overflow-y: auto (scroll)
+
+═══════════════════════════════════════════════════════════════════════
+📂 FILES CREATED/UPDATED
+═══════════════════════════════════════════════════════════════════════
+
+✅ UPDATED:
+   • src/pages/LoginPage.jsx       (370 lines - Completely rewritten)
+
+✅ NEW:
+   • src/pages/RegisterPage.jsx    (650 lines - Full featured)
+
+✅ UPDATED:
+   • src/App.jsx                   (Added /register route)
+
+═══════════════════════════════════════════════════════════════════════
+🔗 ROUTES
+═══════════════════════════════════════════════════════════════════════
+
+✅ /login      → LoginPage (Enhanced)
+✅ /register   → RegisterPage (NEW!)
+
+═══════════════════════════════════════════════════════════════════════
+🎯 FEATURES COMPLETED
+═══════════════════════════════════════════════════════════════════════
+
+✅ LOGIN PAGE:
+   ✓ Split screen design
+   ✓ Beautiful illustration left side
+   ✓ Quote & features
+   ✓ Social login UI (Google, Facebook)
+   ✓ Email & password fields
+   ✓ Real-time validation
+   ✓ Visual feedback (colors + icons)
+   ✓ Password toggle (show/hide)
+   ✓ Remember me checkbox
+   ✓ Forgot password link
+   ✓ Loading state
+   ✓ Error messages
+   ✓ Save token to localStorage
+   ✓ Redirect to home after login
+
+✅ REGISTER PAGE:
+   ✓ Split screen design (green theme)
+   ✓ Different illustration & quote
+   ✓ Social register UI
+   ✓ 5 input fields (name, email, phone, pass, confirm)
+   ✓ Real-time validation (all fields)
+   ✓ Password strength indicator
+   ✓ Password match validation
+   ✓ Terms agreement checkbox
+   ✓ Loading state
+   ✓ Auto login after register
+   ✓ Save token to localStorage
+   ✓ Redirect to home
+
+═══════════════════════════════════════════════════════════════════════
+🚀 HOW TO TEST
+═══════════════════════════════════════════════════════════════════════
+
+LOGIN:
+1. Go to /login
+2. Try submitting empty (see errors)
+3. Enter invalid email (see red border + message)
+4. Enter valid email (see green border + checkmark)
+5. Enter short password (see error)
+6. Enter valid password (see green)
+7. Click "Quên mật khẩu?"
+8. Try social login buttons
+9. Submit form (loading spinner)
+10. Redirected to homepage
+11. Check localStorage for token
+
+REGISTER:
+1. Go to /register
+2. Fill name (< 3 chars = error)
+3. Fill email (invalid format = error)
+4. Fill phone (wrong format = error)
+5. Fill password:
+   - See strength indicator
+   - Try weak password
+   - Try strong password (1 upper, 1 number)
+6. Fill confirm password (not match = error)
+7. Match passwords (green checkmark)
+8. Forget to check terms (error on submit)
+9. Check terms checkbox
+10. Submit (loading)
+11. Auto logged in
+12. Redirected to home
+13. Check localStorage
+
+═══════════════════════════════════════════════════════════════════════
+✨ NEXT STEPS - SUGGESTED
+═══════════════════════════════════════════════════════════════════════
+
+☐ Forgot Password Page
+☐ Reset Password Page
+☐ Email verification
+☐ Real Google OAuth integration
+☐ Real Facebook OAuth integration
+☐ Profile page
+☐ Change password feature
+☐ Two-factor authentication
+☐ Remember device
+☐ Session management
+
+═══════════════════════════════════════════════════════════════════════
+              ✅ LOGIN & REGISTER COMPLETE! 🎉
+═══════════════════════════════════════════════════════════════════════
+
+Authentication pages với UI/UX đẹp mắt & validation chuyên nghiệp!
+
+    npm run dev
+
+Test flow:
+• /register → Fill form → Auto login → Home
+• /login → Enter credentials → Login → Home
+• Check localStorage for token
+
+═══════════════════════════════════════════════════════════════════════
